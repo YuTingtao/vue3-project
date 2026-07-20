@@ -39,8 +39,8 @@ export default defineConfig({
       compiler: 'vue3',
       autoInstall: true
     }),
-    // 大于50K的文件进行压缩
-    compression({ threshold: 1024 * 50 }),
+    // 大于10K的文件进行压缩
+    compression({ threshold: 1024 * 10 }),
     // 打包分析
     // visualizer({ open: true, filename: 'docs/stats.html' }),
     writeFile({ name: 'version.json', data: { version: Date.now() } })
