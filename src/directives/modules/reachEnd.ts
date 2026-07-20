@@ -1,13 +1,13 @@
-// 加载更多
+// 到达底部
 import { debounce } from 'lodash-es';
 import type { Directive } from 'vue';
 
-export type LoadmoreBinding = (() => void) | { method: () => void; scrollEl: string };
-export type LoadmoreDirective = Directive<HTMLElement, LoadmoreBinding>;
+export type ReachendBinding = (() => void) | { method: () => void; scrollEl: string };
+export type ReachendDirective = Directive<HTMLElement, ReachendBinding>;
 declare module 'vue' {
   export interface ComponentCustomProperties {
-    // 使用 v 作为前缀 (v-loadmore)
-    vLoadmore: LoadmoreDirective;
+    // 使用 v 作为前缀 (v-reach-end)
+    vReachEnd: ReachendDirective;
   }
 }
 
@@ -36,4 +36,4 @@ export default {
 
     dom.addEventListener('scroll', handleScroll);
   }
-} satisfies LoadmoreDirective;
+} satisfies ReachendDirective;

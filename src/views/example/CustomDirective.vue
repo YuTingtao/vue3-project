@@ -1,14 +1,14 @@
 <template>
   <div>
-    <!-- 加载更多指令 -->
-    <h3 class="row-title">v-loadmore指令：</h3>
+    <!-- 到达底部指令 -->
+    <h3 class="row-title">v-reach-end指令：</h3>
     <div class="row-box">
       <el-select
         style="width: 220px"
         v-model="selected"
         placeholder="请选择"
         clearable
-        v-loadmore="{ scrollEl: '.el-select-dropdown__wrap', method: getOptions }"
+        v-reach-end="{ scrollEl: '.el-select-dropdown__wrap', method: getOptions }"
         :teleported="false">
         <el-option
           v-for="item in options"
