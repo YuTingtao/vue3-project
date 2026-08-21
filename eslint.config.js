@@ -1,25 +1,26 @@
-import { defineConfig } from 'eslint/config';
+import js from '@eslint/js';
 import globals from 'globals';
-import pluginJs from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
+import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
-  { files: ['**/*.{js,mjs,cjs,ts,vue}'] },
   {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
+    plugins: { js },
+    extends: ['js/recommended'],
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
-        ElMessage: 'readonly',
-        ElMessageBox: 'readonly',
-        ElLoading: 'readonly'
+        ElMessage: true,
+        ElMessageBox: true,
+        ElNotification: true
       }
     }
   },
-  pluginJs.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...pluginVue.configs['flat/essential'],
+  tseslint.configs.recommended,
+  pluginVue.configs['flat/essential'],
   { files: ['**/*.vue'], languageOptions: { parserOptions: { parser: tseslint.parser } } },
   {
     rules: {
@@ -31,7 +32,7 @@ export default defineConfig([
       quotes: ['error', 'single', { allowTemplateLiterals: true }],
       // 驼峰命名
       camelcase: 'error',
-      // 一行最大160长度
+      // 一行最大120长度
       'max-len': ['error', { code: 120, tabWidth: 2 }],
       // 多行允许使用末尾逗号
       'comma-dangle': ['error', 'only-multiline'],
@@ -68,7 +69,10 @@ export default defineConfig([
       // ts禁止使用 require
       '@typescript-eslint/no-var-requires': 'warn',
       // ts未使用变量
-      '@typescript-eslint/no-unused-vars': ['warn', { vars: 'all', args: 'none', varsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { vars: 'all', args: 'none', varsIgnorePattern: '^_' }
+      ],
       // vue缩进2个空格
       'vue/html-indent': ['error', 2, { alignAttributesVertically: false }],
       // vue组件命名

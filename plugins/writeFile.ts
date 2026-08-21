@@ -28,7 +28,7 @@ export function writeFile(options: IOptions) {
         }
         writeFileSync(`${config.publicDir}/${name}`, textData);
       } catch (err) {
-        throw new Error('JSON文件写入失败: ' + err);
+        throw new Error('JSON文件写入失败', { cause: err });
       }
     }
   };

@@ -12,12 +12,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { Placement } from 'element-plus';
 
 const props = withDefaults(
   defineProps<{
     content: string;
     lines?: number;
-    placement?: string;
+    placement?: Placement;
     effect?: string;
   }>(),
   {

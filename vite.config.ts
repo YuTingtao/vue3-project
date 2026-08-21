@@ -45,7 +45,7 @@ export default defineConfig({
     // visualizer({ open: true, filename: 'docs/stats.html' }),
     writeFile({ name: 'version.json', data: { version: Date.now() } })
   ],
-  resolve: { alias: { '@': resolve(__dirname, 'src') } },
+  resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
   css: {
     preprocessorOptions: {
       scss: {

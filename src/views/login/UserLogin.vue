@@ -33,7 +33,6 @@
 import { ref, reactive } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useStore } from '@/store/index.ts';
-import sha256 from 'crypto-js/sha256';
 import { loginApi } from '@/api/account/login';
 
 const router = useRouter();
@@ -73,9 +72,7 @@ async function onSubmit() {
     if (loading.value) return;
     if (!valid) return;
     loading.value = true;
-    const params = { ...loginForm.value };
-    params.password = sha256(params.password).toString();
-    loginApi(params)
+    loginApi(loginForm.value)
       .then((res) => {
         if (res.code === 200) {
           loginSuccess();

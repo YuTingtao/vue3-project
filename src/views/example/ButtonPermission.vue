@@ -1,4 +1,3 @@
-<!-- 基础案例 -->
 <template>
   <div>
     <h3 class="row-title">按钮权限：</h3>

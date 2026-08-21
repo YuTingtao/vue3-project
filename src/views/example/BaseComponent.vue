@@ -4,7 +4,7 @@
     <div class="row-box" style="width: 400px">
       <EllipsisTooltip :content="text"></EllipsisTooltip>
       <EllipsisTooltip :content="text">
-        <a href="javascript:;"> 插槽：{{ text }} </a>
+        <a href="javascript:;">插槽：{{ text }} </a>
       </EllipsisTooltip>
     </div>
 
@@ -19,7 +19,7 @@
 import { ref } from 'vue';
 import viewImg from '@/components/imgView/index.ts';
 
-const text = '这是文本溢出tooltip提示，这是文本溢出tooltip提示，这是文本溢出tooltip提示';
+const text = ref('这是文本溢出tooltip提示，这是文本溢出tooltip提示，这是文本溢出tooltip提示');
 
 // 图片地址
 const urlList = ref([

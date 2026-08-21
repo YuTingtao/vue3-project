@@ -1,4 +1,3 @@
-<!-- 菜单权限 -->
 <template>
   <div class="page-menu">
     <!-- 筛选条件 -->
