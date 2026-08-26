@@ -3,11 +3,7 @@
     <!-- svg-icon -->
     <h3 class="row-title">svg-icon:</h3>
     <div class="row-box flex-wrap">
-      <div
-        v-for="(item, index) in svgIcons"
-        :key="index"
-        class="svg-icon-box"
-        @click="copySvgIcon(item)">
+      <div v-for="(item, index) in svgIcons" :key="index" class="svg-icon-box" @click="copySvgIcon(item)">
         <svg-icon :icon="item"></svg-icon>
         <span>{{ item }}</span>
       </div>
