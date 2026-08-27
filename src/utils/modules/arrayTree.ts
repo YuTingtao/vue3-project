@@ -1,3 +1,5 @@
+import { rest } from 'lodash-es';
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ArrayToTreeProps {
   parentId?: string;
@@ -21,7 +23,7 @@ export function arrayToTree(arr: any[], props?: ArrayToTreeProps) {
 
   // 将数组中的每个对象放入map中，键为id
   arr.forEach((item) => {
-    map[item[id]] = { ...item, [children]: [] };
+    map[item[id]] = { ...item };
   });
 
   // 遍历数组，将每个对象添加到其父对象的children数组中
@@ -40,21 +42,20 @@ export function arrayToTree(arr: any[], props?: ArrayToTreeProps) {
 
 // 树转数组
 export function treeToArray(tree: any[], props?: TreeToArrayProps) {
-  const childrenKey = props?.children || 'children';
+  const children = props?.children || 'children';
   const result: any[] = [];
 
   function traverse(node: any) {
     if (!node) return;
 
-    const { [childrenKey]: _children, ...restNode } = node;
+    const { [children]: childrenNodes, ...restNode } = node;
     if (props?.needChildren) {
-      result.push(node);
-    } else {
-      result.push(restNode);
+      restNode[children] = childrenNodes;
     }
+    result.push(restNode);
 
-    if (Array.isArray(node[childrenKey])) {
-      node[childrenKey].forEach((child: any) => traverse(child));
+    if (Array.isArray(node[children])) {
+      node[children].forEach((child: any) => traverse(child));
     }
   }
 
