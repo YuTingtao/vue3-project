@@ -16,7 +16,7 @@ export function saveBlobFile(res: AxiosResponse, fileName: string) {
 
   // 将二进制流转为blob
   const blob = new Blob([res.data], {
-    type: res.headers['content-type'] || 'application/octet-stream'
+    type: (res.headers['content-type'] as string) || 'application/octet-stream'
   });
 
   // 创建blob url地址
